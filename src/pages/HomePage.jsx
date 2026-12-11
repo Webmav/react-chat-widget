@@ -4,13 +4,11 @@ import { GoogleGenAI } from '@google/genai';
 export default function HomePage() {
     const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY});
 
-    const [messages, setMessages] = useState({
-        message: "Hi",
-    })
-    const [responses, setResponses] = useState({
-        response: ""
-    })
-    const systemInstructionn = `<role>Yo broo, you are my daawg! You a homie. Ya name is Jhon Doe</role>`;
+    const [memory, setMemory] = useState([]);
+    const [messages, setMessages] = useState({ message: "Hi" });
+    const [responses, setResponses] = useState({ response: "" });
+
+    const mySystemInstruction = `<role>Yo broo, you are my daawg! You a homie. Ya name is Jhon Doe</role>`;
     
     async function aiRun() {
         try {
@@ -18,14 +16,22 @@ export default function HomePage() {
                 model: "gemini-3.5-flash-lite",
                 contents: messages.message,
                 config: {
-                    systemInstruction: systemInstructionn,
+                    systemInstruction: mySystemInstruction,
                 },
             })
 
             setResponses({ response: response.text, })
+            setMemory((prevMemory) => [
+                ...prevMemory,
+                { message: messages.message, response: responses.response }
+            ]);
         } catch(err) {
             console.error("Could not get response from AI due to : ", err);
             setResponses({ Error: `Could not get response from AI due to : ${err}`})
+            setMemory((prevMemory) => [
+                ...prevMemory,
+                { message: messages.message, response: responses.response }
+            ]);
         }
     }
 
@@ -42,15 +48,24 @@ export default function HomePage() {
                 } }
             />  
 
-            <button onClick={aiRun} className='border rounded mx-3 my-1 px-3 py-1'> Ask AI </button>
+            <button 
+                onClick={aiRun} 
+                className='border rounded mx-3 my-1 px-3 py-1'
+            > 
+                Ask AI 
+            </button>
 
             <h1 className='max-w-[400px]'> {responses.response} </h1>
 
             <button
                 className='border rounded mx-3 my-[100px] px-3 py-1'
                 onClick={
-                () => { console.log(messages); console.log(responses);}
-            }>Console.log</button>
+                () => { 
+                    console.log(memory); 
+                }}
+            >
+                Console.log
+            </button>
         </div>
     )
 }
