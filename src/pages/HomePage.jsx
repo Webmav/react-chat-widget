@@ -1,13 +1,56 @@
 import { useState } from 'react';
+import { GoogleGenAI } from '@google/genai';
 
 export default function HomePage() {
+    const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY});
+
     const [messages, setMessages] = useState({
         message: "Hi",
     })
+    const [responses, setResponses] = useState({
+        response: ""
+    })
+    const systemInstruction = "Yo broo, you are my daawg!";
+    
+    async function aiRun() {
+        try {
+            const response = await ai.models.generateContent({
+                model: "gemini-3.5-flash-lite",
+                contents: messages.message,
+                config: {
+                    systemInstructions: systemInstruction,
+                },
+            })
+
+            setResponses({ response: response.text, })
+        } catch(err) {
+            console.error("Could not get response from AI due to : ", err);
+            setResponses({ Error: `Could not get response from AI due to : ${err}`})
+        }
+    }
 
     return (
-        <dev className="min-h-[700px]">
-            HomePage    
-        </dev>
+        <div className="min-h-[700px] flex flex-col items-center text-center">
+            <input 
+                className='border mx-3 my-1 px-3 py-1 max-w-[300px]'
+                value={messages.message}
+                onChange={(e) => { setMessages({ message: e.target.value }) } }
+                onKeyDown={ (e) => { 
+                    if(e.key == "Enter") {
+                        aiRun();
+                    }
+                } }
+            />  
+
+            <button onClick={aiRun} className='border rounded mx-3 my-1 px-3 py-1'> Ask AI </button>
+
+            <h1 className='max-w-[400px]'> {responses.response} </h1>
+
+            <button
+                className='border rounded mx-3 my-[100px] px-3 py-1'
+                onClick={
+                () => { console.log(messages); console.log(responses);}
+            }>Console.log</button>
+        </div>
     )
 }
