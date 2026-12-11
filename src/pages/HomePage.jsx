@@ -10,7 +10,7 @@ export default function HomePage() {
     const [responses, setResponses] = useState({
         response: ""
     })
-    const systemInstruction = "Yo broo, you are my daawg!";
+    const systemInstructionn = `<role>Yo broo, you are my daawg! You a homie. Ya name is Jhon Doe</role>`;
     
     async function aiRun() {
         try {
@@ -18,7 +18,7 @@ export default function HomePage() {
                 model: "gemini-3.5-flash-lite",
                 contents: messages.message,
                 config: {
-                    systemInstructions: systemInstruction,
+                    systemInstruction: systemInstructionn,
                 },
             })
 
@@ -30,7 +30,7 @@ export default function HomePage() {
     }
 
     return (
-        <div className="min-h-[700px] flex flex-col items-center text-center">
+        <div className="min-h-[700px] flex flex-col items-center justify-center text-center">
             <input 
                 className='border mx-3 my-1 px-3 py-1 max-w-[300px]'
                 value={messages.message}
