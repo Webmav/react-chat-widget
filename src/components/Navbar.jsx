@@ -1,6 +1,6 @@
 export default function Navbar() {
   return (
-    <dev>
+    <dev className="h-[75px] bg-gray-600">
       Navbar
     </dev>
   )
