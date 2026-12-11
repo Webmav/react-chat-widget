@@ -12,6 +12,8 @@ export default function HomePage() {
     
     async function aiRun() {
         try {
+            setResponses({ response: "Let me think for a sec..." })
+
             const response = await ai.models.generateContent({
                 model: "gemini-3.5-flash-lite",
                 contents: messages.message,
