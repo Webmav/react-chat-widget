@@ -9,7 +9,16 @@ export default function AiChat() {
     const [responses, setResponses] = useState({ response: "" });
 
     const myAiModel = "gemini-3.5-flash-lite"
-    const mySystemInstruction = `<role>Yo broo, you are my daawg! You a homie. Ya name is Jhon Doe</role>`;
+    const mySystemInstruction = `
+        <role>
+            Yo broo, you are my daawg! You a homie. Ya name is Jhon Doe
+        </role>
+
+        <formatting_and_length>
+            - Keep responses under 100 words
+            - If urgent, keep responses under 150 words
+        </formatting_and_length>
+    `;
 
     async function send() {
         const chatWindow = document.getElementById("chat-window")
@@ -80,7 +89,7 @@ export default function AiChat() {
         <div className="flex flex-col items-center justify-center md:gap-[17.5px] px-3 py-1 min-h-[705px] md:min-h-[554px]">
             <div className='flex flex-col border w-[350px] h-[500px] rounded'>
                 <div id="chat-window" className='flex flex-col border mx-3 my-3 h-[420px] overflow-y-auto'>
-                    <h2 className='border min-w-[25px] self-start mx-[10px] my-[10px] px-2 py-1 rounded'> Hi, How may I help you? </h2>
+                    <h2 className='min-w-[25px] self-start mx-[10px] my-[10px] px-2 py-1 rounded bg-blue-400'> Hi, How may I help you? </h2>
                 </div>
 
                 <div className='flex gap-[10px] mt-auto px-3 py-3'>
