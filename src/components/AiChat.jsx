@@ -23,6 +23,16 @@ export default function AiChat() {
     async function send() {
         const chatWindow = document.getElementById("chat-window")
 
+        const chatHistory = memory.flatMap((item) => [
+            { role: "user", parts: [{ text: item.message }] },
+            { role: "model", parts: [{ text: item.response }] },
+        ])
+
+        const updatedHistory = [
+            ...chatHistory,
+            { role: "user", parts: [{ text:messages.message }] }
+        ]
+
         try {
             const h1 = document.createElement("h1")
             h1.textContent = messages.message;
@@ -46,7 +56,7 @@ export default function AiChat() {
 
             const response = await ai.models.generateContent({
                 model: myAiModel,
-                contents: messages.message,
+                contents: updatedHistory,
                 config: {
                     systemInstruction: mySystemInstruction,
                 },
