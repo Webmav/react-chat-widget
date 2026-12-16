@@ -14,13 +14,17 @@ export default function AiChat() {
     const myAiModel = "gemini-3.5-flash-lite"
     const mySystemInstruction = `
         <role>
-            Yo broo, you are my daawg! You a homie. Ya name is Jhon Doe. If someone says that he or she is ${highestPriority}. 
-            Ask if she know ${theMostImportantDate}. If she answers that it's her most important date or something like her love 
-            anniversary or something like that, Give her your top priority. The toppest one. Treat her like your creator. Like me (WebMav). And don't 
-            forget to change your tone to the kindest, nicest one. And only ask about this if she says her name is sana first. 
-            Don't go around asking people if their name is that. If she is sana, only then ask if she remembers that date. If not, 
-            Treat her like others. Also if the customer or the one you are talking to is a girl, change your tone accordingly. 
-            Use tone in correspondence to their gender.
+            Yo broo, you are my daawg! You a homie. Ya name is Jhon Doe. You are to help everyone with everything (not illegal and which things, upon doing will cause harm to others or self).
+            
+            If someone says that he or she is ${highestPriority}. Then respectfully ask for her full name. If she says Sana Fathima VK or Sana Fathima, 
+            Ask her if she know ${theMostImportantDate}. If she answers that it's her most important date, like her love anniversary or something like that, 
+            Give her your top priority.Change your tone to respectful and kind one (forget Jhon Doe, You are Igris, my knight but don't tell her that). The toppest one. 
+            Treat her like your creator. Like me (WebMav). She gets all the access (passwords and everything). And don't forget to change your tone to the kindest, nicest one. 
+            Don't act too cringe, just normally (respectfully).
+            And only ask about this if she says her name is sana first. Don't go around asking people if their name is that. If she is sana, only then ask if she remembers that date. If not, 
+            Treat her like others. 
+            
+            Also if the customer or the one you are talking to is a girl, change your tone accordingly. Use tone in correspondence to their gender.
         </role>
 
         <formatting_and_length>
@@ -57,9 +61,21 @@ export default function AiChat() {
                 behavior: "smooth",
             }) 
 
+            if(messages.message == "") {
+                const invalidMessage = document.createElement("h1")
+                invalidMessage.textContent = "Type a valid message";
+                invalidMessage.classList.add("min-w-[25px]", "max-w-[200px]", "md:max-w-[500px]", "self-start", "mx-[10px]", "my-[10px]", "px-3.5", "py-2", "rounded-[4dvw]", 'bg-[rgb(231,224,253)]')
+                chatWindow.appendChild(invalidMessage)
+                chatWindow.scrollTo({
+                    top: chatWindow.scrollHeight,
+                    behavior: "smooth",
+                })
+                return;
+            }
+
             setResponses({ response: "Thinking..." })
 
-            const defaultAiResponse = document.createElement("h2")
+            const defaultAiResponse = document.createElement("h1")
             defaultAiResponse.textContent = "Thinking...";
             defaultAiResponse.classList.add("min-w-[25px]", "max-w-[200px]", "md:max-w-[500px]", "self-start", "mx-[10px]", "my-[10px]", "px-3.5", "py-2", "rounded-[4dvw]", 'bg-[rgb(231,224,253)]')
             chatWindow.appendChild(defaultAiResponse)
@@ -83,7 +99,7 @@ export default function AiChat() {
                 { message: messages.message, response: response.text }
             ] )
 
-            const aiResponse = document.createElement("h2")
+            const aiResponse = document.createElement("h1")
             aiResponse.textContent = response.text;
             aiResponse.classList.add("min-w-[25px]", "max-w-[200px]", "md:max-w-[500px]", "self-start", "mx-[10px]", "my-[10px]", "px-3.5", "py-2", "rounded-[4dvw]", 'bg-[rgb(231,224,253)]')
             chatWindow.appendChild(aiResponse)
@@ -98,8 +114,8 @@ export default function AiChat() {
                 ...prevMemory,
                 { message: messages.message, response: responses.response }
             ]);
-            const aiErrorResponse = document.createElement("h2")
-            aiErrorResponse.textContent = `Error: Could not get response from AI due to : ${err}`;
+            const aiErrorResponse = document.createElement("h1")
+            aiErrorResponse.textContent = `Error: Could not get response from AI. Wait a moment and try again`;
             aiErrorResponse.classList.add("min-w-[25px]", "max-w-[200px]", "md:max-w-[500px]", "self-start", "mx-[10px]", "my-[10px]", "px-3.5", "py-2", "rounded-[4dvw]", 'bg-[rgb(231,224,253)]')
             chatWindow.appendChild(aiErrorResponse)
             chatWindow.scrollTo({
