@@ -127,54 +127,51 @@ export default function AiChat() {
 
     return (
         //<div className="flex flex-col items-center justify-center md:gap-[17.5px] px-3 py-1 min-h-[705px] md:min-h-[554px] bg-radial from-[rgb(25,16,67)] via-[rgb(66,43,147)] to-[rgb(25,16,67)]">
-            <div className='flex flex-col w-full h-[852px] md:h-[778px] bg-[rgb(10,7,31)] '>
-                <div className='text-white px-3 py-2 md:py-5 pt-5 md:pt-8'>
-                    AI Chat
-                </div>
-
-                <div id="chat-window" className='flex flex-col border mx-3 my-2 md:my-4 h-full overflow-y-auto bg-[rgb(33,21,89)] justify-center items-center'>
-                    <div id="ai-greetings" className='flex'>
-                        {/* <img src="" alt="AI Logo" /> */}
-
-                        <h2 className='min-w-[25px] "max-w-[250px]", "md:max-w-[500px]", my-[10px] px-3.5 py-1 rounded text-white font-bold text-[24px] md:text-[38px]'> Afternoon, Sir </h2>
+            <div className="flex justify-center items-center mx-auto my-auto">
+                <div className='flex flex-col w-full h-[800px] md:h-[778px] bg-[rgb(10,7,31)] '>
+                    <div className='text-white px-3 py-2 md:py-5 pt-5 md:pt-8'>
+                        AI Chat
                     </div>
-                </div>
-
-                <div className='flex gap-[10px] mt-auto mx-auto px-3 py-2 md:py-5 pb-5 md:pb-8'>
-                    <input 
-                        name="chat-message" 
-                        type="text" 
-                        className='border w-[290px] md:w-[800px] rounded-[5dvw] md:rounded-[1.75dvw] text-center bg-[rgb(29,20,77)] text-[rgb(130,119,185)] focus:border-[rgb(120,86,227)]' 
-                        placeholder='Type here...'
-                        value={messages.message}
-                        onChange={(e) => { setMessages({ message: e.target.value }) } }
-                        onKeyDown={ (e) => { 
-                            if(e.key == "Enter") {
+                    <div id="chat-window" className='flex flex-col border mx-3 my-2 md:my-4 h-full overflow-y-auto bg-[rgb(33,21,89)] justify-center items-center'>
+                        <div id="ai-greetings" className='flex'>
+                            {/* <img src="" alt="AI Logo" /> */}
+                            <h2 className='min-w-[25px] "max-w-[250px]", "md:max-w-[500px]", my-[10px] px-3.5 py-1 rounded text-white font-bold text-[24px] md:text-[38px]'> Afternoon, Sir </h2>
+                        </div>
+                    </div>
+                    <div className='flex gap-[10px] mt-auto mx-auto px-3 py-2 md:py-5 pb-5 md:pb-8'>
+                        <input
+                            name="chat-message"
+                            type="text"
+                            className='border w-[290px] md:w-[800px] rounded-[5dvw] md:rounded-[1.75dvw] text-center bg-[rgb(29,20,77)] text-[rgb(130,119,185)] focus:border-[rgb(120,86,227)]'
+                            placeholder='Type here...'
+                            value={messages.message}
+                            onChange={(e) => { setMessages({ message: e.target.value }) } }
+                            onKeyDown={ (e) => {
+                                if(e.key == "Enter") {
+                                    send();
+                                    setMessages({ message: ""})
+                                }
+                            } }
+                        />
+                        <button
+                            className='border px-3 py-1 rounded-[5dvw] md:rounded-[1.75dvw] bg-[rgb(158,252,206)] '
+                            onClick={ () => {
                                 send();
                                 setMessages({ message: ""})
-                            }
-                        } }
-                    /> 
-
-                    <button
-                        className='border px-3 py-1 rounded-[5dvw] md:rounded-[1.75dvw] bg-[rgb(158,252,206)] '
-                        onClick={ () => {
-                            send();
-                            setMessages({ message: ""})
-                        } }
-                    >
-                        Send
-                    </button>
-
-                    {/* <button 
-                        className='flex text-center text-align-center border px-3.5 py-1 rounded-[100vw]'
-                        onClick={ () => { 
-                            const memoryLength = memory.length
-                            console.log(memory); 
-                        } }
-                    >
-                        .
-                    </button> */}
+                            } }
+                        >
+                            Send
+                        </button>
+                        {/* <button
+                            className='flex text-center text-align-center border px-3.5 py-1 rounded-[100vw]'
+                            onClick={ () => {
+                                const memoryLength = memory.length
+                                console.log(memory);
+                            } }
+                        >
+                            .
+                        </button> */}
+                    </div>
                 </div>
             </div>
         //</div>
