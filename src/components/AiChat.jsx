@@ -50,7 +50,7 @@ export default function AiChat() {
         try {
             const firstMessage = document.createElement("h1")
             firstMessage.textContent = messages.message;
-            firstMessage.classList.add("min-w-[25px]", "max-w-[200px]", "md:max-w-[500px]", "self-end", "mx-[10px]", "my-[10px]", "px-3.5", "py-2", "rounded-[4dvw]", "bg-[rgb(158,252,206)]")
+            firstMessage.classList.add("min-w-[25px]", "max-w-[250px]", "md:max-w-[500px]", "self-end", "mx-[10px]", "my-[10px]", "px-3.5", "py-2", "rounded-[4dvw]", "bg-[rgb(158,252,206)]")
             chatWindow.appendChild(firstMessage)
             if(aiGreetings) {
                 chatWindow.removeChild(aiGreetings)
@@ -64,7 +64,7 @@ export default function AiChat() {
             if(messages.message == "") {
                 const invalidMessage = document.createElement("h1")
                 invalidMessage.textContent = "Type a valid message";
-                invalidMessage.classList.add("min-w-[25px]", "max-w-[200px]", "md:max-w-[500px]", "self-start", "mx-[10px]", "my-[10px]", "px-3.5", "py-2", "rounded-[4dvw]", 'bg-[rgb(231,224,253)]')
+                invalidMessage.classList.add("min-w-[25px]", "max-w-[250px]", "md:max-w-[500px]", "self-start", "mx-[10px]", "my-[10px]", "px-3.5", "py-2", "rounded-[4dvw]", 'bg-[rgb(231,224,253)]')
                 chatWindow.appendChild(invalidMessage)
                 chatWindow.scrollTo({
                     top: chatWindow.scrollHeight,
@@ -77,7 +77,7 @@ export default function AiChat() {
 
             const defaultAiResponse = document.createElement("h1")
             defaultAiResponse.textContent = "Thinking...";
-            defaultAiResponse.classList.add("min-w-[25px]", "max-w-[200px]", "md:max-w-[500px]", "self-start", "mx-[10px]", "my-[10px]", "px-3.5", "py-2", "rounded-[4dvw]", 'bg-[rgb(231,224,253)]')
+            defaultAiResponse.classList.add("min-w-[25px]", "max-w-[250px]", "md:max-w-[500px]", "self-start", "mx-[10px]", "my-[10px]", "px-3.5", "py-2", "rounded-[4dvw]", 'bg-[rgb(231,224,253)]')
             chatWindow.appendChild(defaultAiResponse)
             chatWindow.scrollTo({
                 top: chatWindow.scrollHeight,
@@ -101,7 +101,7 @@ export default function AiChat() {
 
             const aiResponse = document.createElement("h1")
             aiResponse.textContent = response.text;
-            aiResponse.classList.add("min-w-[25px]", "max-w-[200px]", "md:max-w-[500px]", "self-start", "mx-[10px]", "my-[10px]", "px-3.5", "py-2", "rounded-[4dvw]", 'bg-[rgb(231,224,253)]')
+            aiResponse.classList.add("min-w-[25px]", "max-w-[250px]", "md:max-w-[500px]", "self-start", "mx-[10px]", "my-[10px]", "px-3.5", "py-2", "rounded-[4dvw]", 'bg-[rgb(231,224,253)]')
             chatWindow.appendChild(aiResponse)
             chatWindow.scrollTo({
                 top: chatWindow.scrollHeight,
@@ -116,7 +116,7 @@ export default function AiChat() {
             ]);
             const aiErrorResponse = document.createElement("h1")
             aiErrorResponse.textContent = `Error: Could not get response from AI. Wait a moment and try again`;
-            aiErrorResponse.classList.add("min-w-[25px]", "max-w-[200px]", "md:max-w-[500px]", "self-start", "mx-[10px]", "my-[10px]", "px-3.5", "py-2", "rounded-[4dvw]", 'bg-[rgb(231,224,253)]')
+            aiErrorResponse.classList.add("min-w-[25px]", "max-w-[250px]", "md:max-w-[500px]", "self-start", "mx-[10px]", "my-[10px]", "px-3.5", "py-2", "rounded-[4dvw]", 'bg-[rgb(231,224,253)]')
             chatWindow.appendChild(aiErrorResponse)
             chatWindow.scrollTo({
                 top: chatWindow.scrollHeight,
@@ -136,7 +136,7 @@ export default function AiChat() {
                     <div id="ai-greetings" className='flex'>
                         {/* <img src="" alt="AI Logo" /> */}
 
-                        <h2 className='min-w-[25px] "max-w-[200px]", "md:max-w-[500px]", my-[10px] px-3.5 py-1 rounded text-white font-bold text-[24px] md:text-[38px]'> Afternoon, Sir </h2>
+                        <h2 className='min-w-[25px] "max-w-[250px]", "md:max-w-[500px]", my-[10px] px-3.5 py-1 rounded text-white font-bold text-[24px] md:text-[38px]'> Afternoon, Sir </h2>
                     </div>
                 </div>
 
