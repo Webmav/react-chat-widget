@@ -22,6 +22,7 @@ export default function AiChat() {
 
     async function send() {
         const chatWindow = document.getElementById("chat-window")
+        const aiGreetings = document.getElementById("ai-greetings")
 
         const chatHistory = memory.flatMap((item) => [
             { role: "user", parts: [{ text: item.message }] },
@@ -34,10 +35,14 @@ export default function AiChat() {
         ]
 
         try {
-            const h1 = document.createElement("h1")
-            h1.textContent = messages.message;
-            h1.classList.add("min-w-[25px]", "self-end", "mx-[10px]", "my-[10px]", "px-2", "py-1", "rounded", "bg-indigo-400")
-            chatWindow.appendChild(h1)
+            const firstMessage = document.createElement("h1")
+            firstMessage.textContent = messages.message;
+            firstMessage.classList.add("min-w-[25px]", "max-w-[200px]", "md:max-w-[500px]", "self-end", "mx-[10px]", "my-[10px]", "px-3.5", "py-1", "rounded-[4dvw]", "bg-[rgb(158,252,206)]")
+            chatWindow.appendChild(firstMessage)
+            if(aiGreetings) {
+                chatWindow.removeChild(aiGreetings)
+            }
+            chatWindow.classList.remove("justify-center", "items-center")
             chatWindow.scrollTo({
                 top: chatWindow.scrollHeight,
                 behavior: "smooth",
@@ -45,10 +50,10 @@ export default function AiChat() {
 
             setResponses({ response: "Thinking..." })
 
-            const h2 = document.createElement("h2")
-            h2.textContent = "Thinking...";
-            h2.classList.add("min-w-[25px]", "self-start", "mx-[10px]", "my-[10px]", "px-2", "py-1", "rounded", 'bg-blue-400')
-            chatWindow.appendChild(h2)
+            const defaultAiResponse = document.createElement("h2")
+            defaultAiResponse.textContent = "Thinking...";
+            defaultAiResponse.classList.add("min-w-[25px]", "max-w-[200px]", "md:max-w-[500px]", "self-start", "mx-[10px]", "my-[10px]", "px-3.5", "py-1", "rounded-[4dvw]", 'bg-[rgb(231,224,253)]')
+            chatWindow.appendChild(defaultAiResponse)
             chatWindow.scrollTo({
                 top: chatWindow.scrollHeight,
                 behavior: "smooth",
@@ -63,16 +68,16 @@ export default function AiChat() {
             })
 
             setResponses({ response: response.text })
-            chatWindow.removeChild(h2)
+            chatWindow.removeChild(defaultAiResponse)
             setMemory( (prevMemory) => [
                 ...prevMemory,
                 { message: messages.message, response: response.text }
             ] )
 
-            const h4 = document.createElement("h2")
-            h4.textContent = response.text;
-            h4.classList.add("min-w-[25px]", "self-start", "mx-[10px]", "my-[10px]", "px-2", "py-1", "rounded", 'bg-blue-400')
-            chatWindow.appendChild(h4)
+            const aiResponse = document.createElement("h2")
+            aiResponse.textContent = response.text;
+            aiResponse.classList.add("min-w-[25px]", "max-w-[200px]", "md:max-w-[500px]", "self-start", "mx-[10px]", "my-[10px]", "px-3.5", "py-1", "rounded-[4dvw]", 'bg-[rgb(231,224,253)]')
+            chatWindow.appendChild(aiResponse)
             chatWindow.scrollTo({
                 top: chatWindow.scrollHeight,
                 behavior: "smooth",
@@ -84,10 +89,10 @@ export default function AiChat() {
                 ...prevMemory,
                 { message: messages.message, response: responses.response }
             ]);
-            const h6 = document.createElement("h2")
-            h6.textContent = { Error: `Could not get response from AI due to : ${err}`};
-            h6.classList.add("min-w-[25px]", "self-start", "mx-[10px]", "my-[10px]", "px-2", "py-1", "rounded", 'bg-blue-400')
-            chatWindow.appendChild(h6)
+            const aiErrorResponse = document.createElement("h2")
+            aiErrorResponse.textContent = { Error: `Could not get response from AI due to : ${err}`};
+            aiErrorResponse.classList.add("min-w-[25px]", "max-w-[200px]", "md:max-w-[500px]", "self-start", "mx-[10px]", "my-[10px]", "px-3.5", "py-1", "rounded-[4dvw]", 'bg-[rgb(231,224,253)]')
+            chatWindow.appendChild(aiErrorResponse)
             chatWindow.scrollTo({
                 top: chatWindow.scrollHeight,
                 behavior: "smooth",
@@ -96,17 +101,25 @@ export default function AiChat() {
     } 
 
     return (
-        <div className="flex flex-col items-center justify-center md:gap-[17.5px] px-3 py-1 min-h-[705px] md:min-h-[554px]">
-            <div className='flex flex-col border w-[350px] h-[500px] rounded'>
-                <div id="chat-window" className='flex flex-col border mx-3 my-3 h-[420px] overflow-y-auto'>
-                    <h2 className='min-w-[25px] self-start mx-[10px] my-[10px] px-2 py-1 rounded bg-blue-400'> Hi, How may I help you? </h2>
+        //<div className="flex flex-col items-center justify-center md:gap-[17.5px] px-3 py-1 min-h-[705px] md:min-h-[554px] bg-radial from-[rgb(25,16,67)] via-[rgb(66,43,147)] to-[rgb(25,16,67)]">
+            <div className='flex flex-col border w-full h-[852px] md:h-[778px] bg-[rgb(10,7,31)] '>
+                <div className='text-white px-3 py-2 md:py-5 pt-5 md:pt-8'>
+                    AI Chat
                 </div>
 
-                <div className='flex gap-[10px] mt-auto px-3 py-3'>
+                <div id="chat-window" className='flex flex-col border mx-3 my-2 md:my-4 h-full overflow-y-auto bg-[rgb(33,21,89)] justify-center items-center'>
+                    <div id="ai-greetings" className='flex'>
+                        {/* <img src="" alt="AI Logo" /> */}
+
+                        <h2 className='min-w-[25px] "max-w-[200px]", "md:max-w-[500px]", my-[10px] px-3.5 py-1 rounded text-white font-bold text-[24px] md:text-[38px]'> Afternoon, Sir </h2>
+                    </div>
+                </div>
+
+                <div className='flex gap-[10px] mt-auto mx-auto px-3 py-2 md:py-5 pb-5 md:pb-8'>
                     <input 
                         name="chat-message" 
                         type="text" 
-                        className='border w-full rounded text-center' 
+                        className='border w-[290px] md:w-[800px] rounded-[5dvw] md:rounded-[1.75dvw] text-center bg-[rgb(29,20,77)] text-[rgb(130,119,185)] focus:border-[rgb(120,86,227)]' 
                         placeholder='Type here...'
                         value={messages.message}
                         onChange={(e) => { setMessages({ message: e.target.value }) } }
@@ -119,7 +132,7 @@ export default function AiChat() {
                     /> 
 
                     <button
-                        className='border px-3 py-1 rounded'
+                        className='border px-3 py-1 rounded-[5dvw] md:rounded-[1.75dvw] bg-[rgb(158,252,206)] '
                         onClick={ () => {
                             send();
                             setMessages({ message: ""})
@@ -128,7 +141,7 @@ export default function AiChat() {
                         Send
                     </button>
 
-                    <button 
+                    {/* <button 
                         className='flex text-center text-align-center border px-3.5 py-1 rounded-[100vw]'
                         onClick={ () => { 
                             const memoryLength = memory.length
@@ -136,9 +149,9 @@ export default function AiChat() {
                         } }
                     >
                         .
-                    </button>
+                    </button> */}
                 </div>
             </div>
-        </div>
+        //</div>
     )
 }
