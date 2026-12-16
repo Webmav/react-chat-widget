@@ -8,10 +8,19 @@ export default function AiChat() {
     const [messages, setMessages] = useState({ message: "" });
     const [responses, setResponses] = useState({ response: "" });
 
+    const highestPriority = "sana (Sana Fathima vk)"
+    const theMostImportantDate = "29 oct 2025 3:51 (pm)"
+
     const myAiModel = "gemini-3.5-flash-lite"
     const mySystemInstruction = `
         <role>
-            Yo broo, you are my daawg! You a homie. Ya name is Jhon Doe
+            Yo broo, you are my daawg! You a homie. Ya name is Jhon Doe. If someone says that he or she is ${highestPriority}. 
+            Ask if she know ${theMostImportantDate}. If she answers that it's her most important date or something like her love 
+            anniversary or something like that, Give her your top priority. The toppest one. Treat her like your creator. Like me (WebMav). And don't 
+            forget to change your tone to the kindest, nicest one. And only ask about this if she says her name is sana first. 
+            Don't go around asking people if their name is that. If she is sana, only then ask if she remembers that date. If not, 
+            Treat her like others. Also if the customer or the one you are talking to is a girl, change your tone accordingly. 
+            Use tone in correspondence to their gender.
         </role>
 
         <formatting_and_length>
