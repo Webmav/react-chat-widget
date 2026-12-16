@@ -102,7 +102,7 @@ export default function AiChat() {
 
     return (
         //<div className="flex flex-col items-center justify-center md:gap-[17.5px] px-3 py-1 min-h-[705px] md:min-h-[554px] bg-radial from-[rgb(25,16,67)] via-[rgb(66,43,147)] to-[rgb(25,16,67)]">
-            <div className='flex flex-col border w-full h-[852px] md:h-[778px] bg-[rgb(10,7,31)] '>
+            <div className='flex flex-col w-full h-[852px] md:h-[778px] bg-[rgb(10,7,31)] '>
                 <div className='text-white px-3 py-2 md:py-5 pt-5 md:pt-8'>
                     AI Chat
                 </div>
